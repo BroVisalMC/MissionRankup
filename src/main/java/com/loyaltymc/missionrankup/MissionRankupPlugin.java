@@ -7,6 +7,7 @@ public class MissionRankupPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        getServer().getPluginManager().registerEvents(new BlockMissionListener(this), this);
         getLogger().info("MissionRankup enabled for LoyaltyMC!");
     }
 
