@@ -21,13 +21,16 @@ public class MobMissionListener implements Listener {
         LivingEntity entity = event.getEntity();
         Player killer = entity.getKiller();
 
-        // រាប់តែករណីសម្លាប់ដោយ Player ធម្មតា (មិនរាប់ Mob ស្លាប់ដោយធ្លាក់ ឬភ្លើងដោយខ្លួនឯង)
         if (killer == null) {
             return;
         }
 
+        if (!plugin.isAllowedWorld(entity.getWorld().getName())) {
+            return;
+        }
+
         if (entity.getType() == EntityType.ZOMBIE) {
-            plugin.getLogger().info(killer.getName() + " completed +1 zombie");
+            plugin.addProgress(killer.getUniqueId(), "zombie", 1);
         }
     }
 }
