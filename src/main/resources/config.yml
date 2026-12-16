@@ -1,15 +1,20 @@
-ranks:
-  rank1:
-    next-rank: rank2
-    reset-xp-on-rankup: true
-    lp-command: "lp user %player% parent set rank2"
-    requirements:
-      wood: 50
-      stone: 50
-      zombie: 20
-      xp-level: 10
-      
 allowed-worlds:
   - world
   - mining_world
-  
+
+ranks:
+  rank1:
+    next-rank: rank2
+    lp-group: rank2
+    requirements:
+      wood: 10
+      stone: 15
+      zombie: 5
+  rank2:
+    next-rank: rank3
+    lp-group: rank3
+    requirements:
+      wood: 25
+      stone: 40
+      zombie: 15
+      
