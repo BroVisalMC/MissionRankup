@@ -1,0 +1,11 @@
+ranks:
+  rank1:
+    next-rank: rank2
+    reset-xp-on-rankup: true
+    lp-command: "lp user %player% parent set rank2"
+    requirements:
+      wood: 50
+      stone: 50
+      zombie: 20
+      xp-level: 10
+      
