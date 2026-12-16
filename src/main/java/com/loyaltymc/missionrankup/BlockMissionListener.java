@@ -22,7 +22,6 @@ public class BlockMissionListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBlockPlace(BlockPlaceEvent event) {
         Block block = event.getBlockPlaced();
-        // សម្គាល់ Block ដែល Player ដាក់ ដើម្បីកុំឱ្យបំបែកយកពិន្ទុ
         block.setMetadata(PLACED_KEY, new FixedMetadataValue(plugin, true));
     }
 
@@ -31,20 +30,21 @@ public class BlockMissionListener implements Listener {
         Player player = event.getPlayer();
         Block block = event.getBlock();
 
-        // បើ Block នេះ Player ធ្លាប់ដាក់ មិនរាប់ពិន្ទុទេ ហើយលុប Metadata ពេលបែក
+        if (!plugin.isAllowedWorld(block.getWorld().getName())) {
+            return;
+        }
+
         if (block.hasMetadata(PLACED_KEY)) {
             block.removeMetadata(PLACED_KEY, plugin);
             return;
         }
 
-        Material type = block.getType();
-        String missionType = getMissionType(type);
+        String missionType = getMissionType(block.getType());
         if (missionType == null) {
             return;
         }
 
-        // Player ធម្មតាអាចរាប់ពិន្ទុបានដោយមិនត្រូវការ Permission
-        plugin.getLogger().info(player.getName() + " completed +1 " + missionType);
+        plugin.addProgress(player.getUniqueId(), missionType, 1);
     }
 
     private String getMissionType(Material type) {
