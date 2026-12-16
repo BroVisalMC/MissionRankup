@@ -12,13 +12,25 @@ public class MissionRankupPlugin extends JavaPlugin {
 
     private File dataFile;
     private FileConfiguration dataConfig;
+    private RankManager rankManager;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
         loadDataFile();
+        this.rankManager = new RankManager(this);
+
         getServer().getPluginManager().registerEvents(new BlockMissionListener(this), this);
         getServer().getPluginManager().registerEvents(new MobMissionListener(this), this);
+
+        MissionCommand missionCommand = new MissionCommand(this);
+        if (getCommand("mission") != null) {
+            getCommand("mission").setExecutor(missionCommand);
+        }
+        if (getCommand("rankup") != null) {
+            getCommand("rankup").setExecutor(missionCommand);
+        }
+
         getLogger().info("MissionRankup enabled for LoyaltyMC!");
     }
 
@@ -71,5 +83,9 @@ public class MissionRankupPlugin extends JavaPlugin {
 
     public FileConfiguration getDataConfig() {
         return dataConfig;
+    }
+
+    public RankManager getRankManager() {
+        return rankManager;
     }
 }
