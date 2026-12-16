@@ -1,15 +1,15 @@
 name: MissionRankup
-version: '1.0.0'
+version: 1.0
 main: com.loyaltymc.missionrankup.MissionRankupPlugin
-api-version: '1.21'
-description: Mission-based rankup plugin for LoyaltyMC
+api-version: "1.21"
+softdepend:
+  - LuckPerms
 
 commands:
+  mission:
+    description: Check your current mission progress
+    usage: /mission
   rankup:
-    description: Check mission progress and rank up
+    description: Rank up when all mission requirements are completed
     usage: /rankup
-  missionrankup:
-    description: Reload MissionRankup configuration
-    usage: /missionrankup reload
-    permission: missionrankup.admin
     
