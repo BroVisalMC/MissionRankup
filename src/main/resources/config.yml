@@ -9,3 +9,7 @@ ranks:
       zombie: 20
       xp-level: 10
       
+allowed-worlds:
+  - world
+  - mining_world
+  
