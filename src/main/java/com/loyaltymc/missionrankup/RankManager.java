@@ -62,15 +62,15 @@ public class RankManager {
         String basePath = "players." + uuid + ".";
         plugin.getDataConfig().set(basePath + "rank", nextRank);
 
-        // Reset progress ត្រឡប់ទៅ 0 សម្រាប់បេសកកម្ម Rank ថ្មី
-        for (String key : reqSection.getKeys(false)) {
-            plugin.getDataConfig().set(basePath + "progress." + key, 0);
-        }
+        // Reset ពិន្ទុទាំងអស់ត្រឡប់ទៅ 0
+        plugin.getDataConfig().set(basePath + "progress.wood", 0);
+        plugin.getDataConfig().set(basePath + "progress.stone", 0);
+        plugin.getDataConfig().set(basePath + "progress.zombie", 0);
         plugin.saveDataFile();
 
-        // ផ្ដល់ Group ថ្មីតាមរយៈ LuckPerms
+        // បន្ថែម Group ថ្មីតាមរយៈ LuckPerms
         if (lpGroup != null && !lpGroup.isEmpty()) {
-            String cmd = "lp user " + player.getName() + " parent set " + lpGroup;
+            String cmd = "lp user " + player.getName() + " parent add " + lpGroup;
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd);
         }
 
